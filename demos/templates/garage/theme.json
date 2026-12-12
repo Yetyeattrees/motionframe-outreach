@@ -1,0 +1,13 @@
+{
+ "principale": "#23272D",
+ "encre": "#16191D",
+ "papier": "#F4F5F6",
+ "surface": "#DDE0E4",
+ "appel": "#1F8A4C",
+ "appel_fonce": "#176B3B",
+ "etoile": "#E8A317",
+ "polices": "https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap",
+ "titres": "\"Saira Condensed\", \"Arial Narrow\", sans-serif",
+ "texte": "\"Saira\", system-ui, sans-serif",
+ "css_extra": ".heros { border-top: 6px solid #C8372D; } .nom { color: #C8372D; } .numero { font-style: italic; letter-spacing: 0; } h2::before { content: \"\"; display: block; width: 2.5rem; height: 4px; background: #C8372D; margin-bottom: .6rem; }"
+}

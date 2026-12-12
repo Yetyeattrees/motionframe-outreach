@@ -1,0 +1,12 @@
+{
+ "principale": "#6B1F2E",
+ "encre": "#1E1416",
+ "papier": "#FFFFFF",
+ "surface": "#F1ECEA",
+ "appel": "#6B1F2E",
+ "appel_fonce": "#4E1520",
+ "etoile": "#E3A21A",
+ "polices": "https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;600&display=swap",
+ "titres": "\"Young Serif\", Georgia, serif",
+ "texte": "\"Instrument Sans\", system-ui, sans-serif"
+}

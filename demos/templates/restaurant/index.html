@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="{{ langue }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{ entreprise }} | {{ titre }}</title>
+<meta name="description" content="{{ presentation }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{ theme.polices }}">
+<style>
+/* Modèle restaurant : voir DESIGN.md. Couleurs et polices dans theme.json */
+:root {
+  --vin: {{ theme.principale }};
+  --encre: {{ theme.encre }};
+  --papier: {{ theme.papier }};
+  --nappe: {{ theme.surface }};
+  --appel: {{ theme.appel }};
+  --appel-fonce: {{ theme.appel_fonce }};
+  --etoile: {{ theme.etoile }};
+  --titres: {{ theme.titres | safe }};
+  --texte: {{ theme.texte | safe }};
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: hidden; background: var(--papier); color: var(--encre); font: 400 1.0625rem/1.6 var(--texte); padding-bottom: 5.5rem; }
+a { color: var(--vin); }
+:focus-visible { outline: 3px solid var(--vin); outline-offset: 3px; }
+.page { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.demo { background: var(--encre); color: #fff; font-size: .8125rem; padding: .45rem 1.25rem; text-align: center; }
+.demo a { color: #fff; }
+
+/* Héros : la photo d'abord, plein cadre */
+.heros { position: relative; background: var(--vin); min-height: 82svh; display: grid; align-items: end; color: #fff; overflow: hidden; }
+.fond-heros { position: absolute; inset: 0; margin: 0; }
+.fond-heros img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fond-heros::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20, 12, 14, .88) 0%, rgba(20, 12, 14, .35) 45%, rgba(20, 12, 14, 0) 70%); }
+.heros .page { position: relative; padding-top: 6rem; padding-bottom: 2.5rem; width: 100%; }
+.sorte { margin: 0 0 .5rem; font-size: 1rem; opacity: .9; }
+.nom { margin: 0; font: 400 clamp(2.6rem, 11vw, 6.5rem)/.95 var(--titres); letter-spacing: -.015em; }
+.nom .mot-l { display: inline-block; overflow: hidden; padding-bottom: .08em; vertical-align: top; white-space: nowrap; }
+.nom .c { display: inline-block; white-space: pre; }
+.note { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+.etoiles { position: relative; display: inline-block; font-size: 1.15rem; line-height: 1; letter-spacing: .1em; }
+.etoiles .vide { color: rgba(255, 255, 255, .3); }
+.etoiles .pleine { position: absolute; inset: 0; overflow: hidden; color: var(--etoile); white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.bouton {
+  position: relative; overflow: hidden; isolation: isolate; will-change: transform;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--appel); color: #fff; font: 600 1.0625rem/1 var(--texte); text-decoration: none;
+  transition: transform .15s ease;
+}
+.bouton::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--appel-fonce); transform: translateY(101%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.bouton:hover::before, .bouton:focus-visible::before { transform: translateY(0); }
+.bouton:active { transform: scale(.96); }
+.bouton svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+.bouton.clair { background: rgba(255, 255, 255, .14); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.bouton.clair::before { background: rgba(255, 255, 255, .25); }
+
+/* Bandeau "aujourd'hui" */
+.aujourdhui-bandeau { background: var(--nappe); }
+.aujourdhui-bandeau p { margin: 0; padding: 1rem 0; font-weight: 600; }
+
+section { padding: 3rem 0; }
+h2 { font: 400 2.1rem/1.1 var(--titres); color: var(--vin); margin: 0 0 1.25rem; }
+.colonne { max-width: 40rem; }
+.intro { font-size: 1.1875rem; }
+
+.photos { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1.25rem; padding: 0 1.25rem .5rem; scrollbar-width: none; }
+.photos::-webkit-scrollbar { display: none; }
+.photos button { all: unset; cursor: zoom-in; scroll-snap-align: start; border-radius: .5rem; overflow: hidden; display: block; }
+.photos button:focus-visible { outline: 3px solid var(--vin); outline-offset: 3px; }
+.photos img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--nappe); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.photos button:hover img { transform: scale(1.04); }
+.indice, .credit-photos { margin: .5rem 0 0; font-size: .8125rem; color: #5C5658; }
+
+.avis { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.avis blockquote { margin: 0; }
+.avis p { margin: 0 0 .5rem; font: 400 1.25rem/1.45 var(--titres); }
+.avis cite { font-style: normal; font-size: .9375rem; color: #5C5658; }
+
+.infos { display: grid; gap: 2.5rem; }
+.horaires { border-collapse: collapse; width: 100%; max-width: 26rem; }
+.horaires th, .horaires td { text-align: left; padding: .45rem 0; border-bottom: 1px solid var(--nappe); font-weight: 400; }
+.horaires th { padding-right: 1.5rem; font-weight: 600; }
+.horaires tr.aujourdhui th, .horaires tr.aujourdhui td { color: var(--vin); font-weight: 700; }
+.adresse { margin: 0 0 1rem; }
+
+footer { padding: 2.5rem 0 3rem; font-size: .9375rem; color: #5C5658; border-top: 1px solid var(--nappe); }
+footer p { margin: 0 0 .4rem; }
+
+dialog.visionneuse { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 90vh; }
+dialog.visionneuse::backdrop { background: rgba(20, 12, 14, .9); }
+dialog.visionneuse img { display: block; max-width: 94vw; max-height: 86vh; border-radius: .5rem; }
+dialog.visionneuse form { position: absolute; top: .5rem; right: .5rem; }
+dialog.visionneuse button { min-width: 2.75rem; min-height: 2.75rem; border: 0; border-radius: 50%; background: #fff; font-size: 1.4rem; cursor: pointer; }
+
+.barre { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .95); border-top: 1px solid var(--nappe); }
+.barre .bouton { width: 100%; max-width: 32rem; margin: 0 auto; display: flex; }
+
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .photos { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow: visible; margin: 0; padding: 0; }
+  .indice { display: none; }
+  .infos { grid-template-columns: 1fr 1fr; }
+  .barre { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+{{ theme.css_extra | default("") | safe }}
+</style>
+</head>
+<body>
+
+<div class="demo">{{ txt.demo_debut }} {{ entreprise }} {{ txt.demo_par }} <a href="https://motionframeagency.com">MotionFrame</a>. {{ txt.demo_fin }}</div>
+
+<main>
+  <header class="heros">
+    {% if photos %}
+    <figure class="fond-heros"><img src="{{ photos[0].fichier }}" width="{{ photos[0].largeur }}" height="{{ photos[0].hauteur }}" alt="{{ entreprise }}" fetchpriority="high"></figure>
+    {% endif %}
+    <div class="page">
+      <p class="sorte">{{ titre }}</p>
+      <h1 class="nom" aria-label="{{ entreprise }}" data-declencheur-barre><span aria-hidden="true" data-lettres>{% for mot in entreprise.split() %}<span class="mot-l">{% for c in mot %}<span class="c">{{ c }}</span>{% endfor %}</span>{% if not loop.last %} {% endif %}{% endfor %}</span></h1>
+      <p class="note">
+        <span class="etoiles" aria-hidden="true"><span class="vide">★★★★★</span><span class="pleine" style="width: {{ note_pourcent }}%">★★★★★</span></span>
+        <strong>{{ note_affichee }}</strong>
+        <span>{{ txt.sur }} <span data-compteur="{{ nb_avis }}">{{ nb_avis_affiche }}</span> {{ txt.avis_google }}</span>
+      </p>
+      <div class="actions">
+        <a class="bouton" href="tel:{{ telephone_lien }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
+          {{ txt.reserver }}
+        </a>
+        {% if lien_maps %}<a class="bouton clair" href="{{ lien_maps }}">{{ txt.itineraire }}</a>{% endif %}
+      </div>
+    </div>
+  </header>
+
+  {% if horaires %}
+  <div class="aujourdhui-bandeau" hidden><div class="page"><p></p></div></div>
+  {% endif %}
+
+  <section>
+    <div class="page colonne">
+      <p class="intro">{{ presentation }}</p>
+    </div>
+  </section>
+
+  {% if photos | length > 1 %}
+  <section aria-labelledby="t-photos">
+    <div class="page">
+      <h2 id="t-photos">{{ txt.photos_titre_resto }}</h2>
+      <div class="photos">
+        {% for p in photos[1:] %}<button type="button" data-grand="{{ p.fichier }}" aria-label="{{ txt.agrandir }} {{ loop.index }}"><img src="{{ p.fichier }}" width="{{ p.largeur }}" height="{{ p.hauteur }}" alt="{{ entreprise }}, photo {{ loop.index }}" loading="lazy" decoding="async"></button>{% endfor %}
+      </div>
+      <p class="indice">{{ txt.glisser }}</p>
+      <p class="credit-photos">{{ txt.photos_credit }} {{ photos | map(attribute='auteur') | reject('equalto', '') | unique | join(', ') }}</p>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if avis %}
+  <section aria-labelledby="t-avis">
+    <div class="page">
+      <h2 id="t-avis">{{ txt.avis_titre }}</h2>
+      <ul class="avis colonne">
+        {% for a in avis %}<li><blockquote><p>« {{ a.texte }} »</p><cite>{{ a.auteur }}</cite></blockquote></li>{% endfor %}
+      </ul>
+      <p class="credit-photos"><a href="{{ lien_maps }}">{{ txt.tous_avis }}</a></p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section>
+    <div class="page infos">
+      {% if horaires %}
+      <div>
+        <h2>{{ txt.horaires_titre }}</h2>
+        <table class="horaires">
+          {% for h in horaires %}<tr><th scope="row">{{ h.jour }}</th><td>{{ h.heures }}</td></tr>{% endfor %}
+        </table>
+      </div>
+      {% endif %}
+      <div>
+        <h2>{{ txt.venir }}</h2>
+        <p class="adresse">{{ adresse }}</p>
+        <a class="bouton" href="tel:{{ telephone_lien }}">{{ txt.reserver }} {{ telephone }}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="page">
+    <p><strong>{{ entreprise }}</strong>, {{ adresse }}</p>
+    <p>{{ txt.credit }} <a href="https://motionframeagency.com">MotionFrame</a></p>
+  </div>
+</footer>
+
+<dialog class="visionneuse" aria-label="Photo">
+  <form method="dialog"><button aria-label="{{ txt.fermer }}">×</button></form>
+  <img alt="">
+</dialog>
+
+<div class="barre">
+  <a class="bouton" href="tel:{{ telephone_lien }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg>
+    {{ txt.reserver }} {{ telephone }}
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+// Bandeau "Aujourd'hui" : reprend la ligne d'horaires du jour
+(function () {
+  var lignes = document.querySelectorAll(".horaires tr");
+  var bandeau = document.querySelector(".aujourdhui-bandeau");
+  if (lignes.length !== 7 || !bandeau) return;
+  var l = lignes[(new Date().getDay() + 6) % 7];
+  bandeau.querySelector("p").textContent = {{ txt.aujourdhui | tojson }} + " " + l.querySelector("td").textContent;
+  bandeau.hidden = false;
+})();
+{% include "commun/animations.js" %}
+</script>
+</body>
+</html>

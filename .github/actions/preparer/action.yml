@@ -1,0 +1,27 @@
+name: Préparer
+description: Python, dépendances, secrets MotionFrame et mémoire des recherches
+inputs:
+  secrets:
+    description: Archive des secrets (~/.motionframe en tar.gz, encodée en base64)
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+        cache: pip
+    - shell: bash
+      run: pip install -q -r requirements.txt
+    - name: Secrets
+      shell: bash
+      env:
+        ARCHIVE: ${{ inputs.secrets }}
+      run: |
+        mkdir -p ~/.motionframe && chmod 700 ~/.motionframe
+        echo "$ARCHIVE" | base64 -d | tar xz -C ~/.motionframe
+    - name: Mémoire
+      shell: bash
+      run: |
+        mkdir -p logs
+        cp etat/recherches_faites.txt logs/ 2>/dev/null || true

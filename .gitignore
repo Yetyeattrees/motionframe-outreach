@@ -1,0 +1,25 @@
+# Secrets : jamais dans le dépôt (les vraies clés sont dans ~/.motionframe/.env)
+.env
+*.env
+.env.*
+!.env.example
+credentials*.json
+token*.json
+service-account*.json
+client_secret*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers générés
+demos/build/
+logs/
+*.log
+
+# macOS
+.DS_Store
+
+# Fiches et notes de prospects : restent sur le Mac (le dépôt GitHub est public)
+notes/

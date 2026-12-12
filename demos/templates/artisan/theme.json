@@ -1,0 +1,12 @@
+{
+ "principale": "#1E3F7A",
+ "encre": "#172033",
+ "papier": "#F7F8F6",
+ "surface": "#E3E5E1",
+ "appel": "#1F8A4C",
+ "appel_fonce": "#176B3B",
+ "etoile": "#E8A317",
+ "polices": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap",
+ "titres": "\"Barlow Condensed\", \"Arial Narrow\", sans-serif",
+ "texte": "\"Barlow\", system-ui, sans-serif"
+}

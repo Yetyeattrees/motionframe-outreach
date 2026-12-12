@@ -1,0 +1,13 @@
+{
+ "principale": "#24523F",
+ "encre": "#18241F",
+ "papier": "#F5F7F4",
+ "surface": "#DFE6E0",
+ "appel": "#1F6FD1",
+ "appel_fonce": "#1757A6",
+ "etoile": "#E3A21A",
+ "polices": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800&display=swap",
+ "titres": "\"Archivo\", \"Arial Narrow\", sans-serif",
+ "texte": "\"Archivo\", system-ui, sans-serif",
+ "css_extra": ".nom, .numero, h2 { font-stretch: 112%; letter-spacing: -.01em; } .numero { font-stretch: 75%; } body { font-stretch: 100%; }"
+}

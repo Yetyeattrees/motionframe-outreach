@@ -1,0 +1,492 @@
+{
+ "_info": "Textes par défaut des démos, par métier et par langue. Faits génériques au métier uniquement, rien d'inventé sur l'entreprise.",
+ "interface": {
+  "fr": {
+   "appeler": "Appeler",
+   "devis_lien": "Demander un devis gratuit",
+   "avis_titre": "Ce que disent les clients",
+   "tous_avis": "Voir tous les avis sur Google",
+   "services_titre": "Interventions",
+   "zone_titre": "Zone d'intervention",
+   "horaires_titre": "Horaires",
+   "devis_titre": "Devis gratuit",
+   "devis_intro": "Décrivez votre besoin en deux lignes, on vous rappelle rapidement.",
+   "champ_nom": "Votre nom",
+   "champ_tel": "Votre téléphone",
+   "champ_besoin": "Votre besoin",
+   "envoyer": "Envoyer ma demande",
+   "itineraire": "Itinéraire",
+   "credit": "Site réalisé par",
+   "a": "à",
+   "zone_defaut": "{ville} et les communes alentour.",
+   "photos_titre": "Réalisations",
+   "photos_credit": "Photos publiées sur Google par",
+   "glisser": "Faites glisser pour voir les autres photos, touchez pour agrandir.",
+   "form_demo": "Ceci est une démonstration : une fois le site en ligne, votre demande arrivera directement par email à l'entreprise.",
+   "demo_debut": "Démo rapide préparée pour",
+   "demo_par": "par",
+   "demo_fin": "Première version : le vrai site se fait avec vos photos et vos textes.",
+   "sur": "sur",
+   "avis_google": "avis Google",
+   "reserver": "Réserver",
+   "venir": "Nous trouver",
+   "photos_titre_resto": "La maison en images",
+   "agrandir": "Agrandir la photo",
+   "fermer": "Fermer",
+   "aujourdhui": "Aujourd'hui :",
+   "appeler_le": "Appeler le",
+   "zone_courte": "Intervention à",
+   "chiffre_note": "de note moyenne sur Google",
+   "chiffre_avis": "avis de clients",
+   "chiffre_jours": "jours d'ouverture par semaine",
+   "etapes_titre": "Comment ça se passe",
+   "reserver_direct": "Réserver"
+  },
+  "en": {
+   "appeler": "Call",
+   "devis_lien": "Get a free quote",
+   "avis_titre": "What customers say",
+   "tous_avis": "See all reviews on Google",
+   "services_titre": "What we do",
+   "zone_titre": "Service area",
+   "horaires_titre": "Hours",
+   "devis_titre": "Free quote",
+   "devis_intro": "Tell us what you need in a couple of lines and we will call you back.",
+   "champ_nom": "Your name",
+   "champ_tel": "Your phone",
+   "champ_besoin": "What do you need?",
+   "envoyer": "Send my request",
+   "itineraire": "Directions",
+   "credit": "Website by",
+   "a": "in",
+   "zone_defaut": "{ville} and surrounding areas.",
+   "photos_titre": "Our work",
+   "photos_credit": "Photos posted on Google by",
+   "glisser": "Swipe to see more photos, tap to enlarge.",
+   "form_demo": "This is a demo: once the site is live, your request will go straight to the business by email.",
+   "demo_debut": "Quick demo made for",
+   "demo_par": "by",
+   "demo_fin": "First draft: the real site is built with your photos and your words.",
+   "sur": "from",
+   "avis_google": "Google reviews",
+   "reserver": "Call to book",
+   "venir": "Find us",
+   "photos_titre_resto": "Inside",
+   "agrandir": "Enlarge photo",
+   "fermer": "Close",
+   "aujourdhui": "Today:",
+   "appeler_le": "Call",
+   "zone_courte": "Serving",
+   "chiffre_note": "average rating on Google",
+   "chiffre_avis": "customer reviews",
+   "chiffre_jours": "days open every week",
+   "etapes_titre": "How it works"
+  }
+ },
+ "metiers": {
+  "plombier": {
+   "fr": {
+    "label": "Plombier",
+    "presentation": "Fuite, chauffe-eau, débouchage ou salle de bain : un plombier à {ville} qui décroche, se déplace et vous dit le prix avant de commencer.",
+    "services": [
+     "Recherche et réparation de fuites",
+     "Débouchage",
+     "Chauffe-eau et ballon",
+     "Rénovation de salle de bain"
+    ]
+   },
+   "en": {
+    "label": "Plumber",
+    "presentation": "Leaks, water heaters, clogs or a new bathroom: a local plumber in {ville} who picks up, shows up and gives you the price before starting.",
+    "services": [
+     "Leak detection and repair",
+     "Drain cleaning",
+     "Water heaters",
+     "Bathroom remodels"
+    ]
+   }
+  },
+  "électricien": {
+   "fr": {
+    "label": "Électricien",
+    "presentation": "Panne, tableau électrique, prises ou mise aux normes : un électricien à {ville} qui vous explique ce qu'il fait et pourquoi.",
+    "services": [
+     "Dépannage électrique",
+     "Tableau électrique",
+     "Mise aux normes",
+     "Éclairage et prises"
+    ]
+   },
+   "en": {
+    "label": "Electrician",
+    "presentation": "Outages, panels, outlets or code upgrades: a local electrician in {ville} who explains what needs doing and why.",
+    "services": [
+     "Electrical repairs",
+     "Panel upgrades",
+     "Code corrections",
+     "Lighting and outlets"
+    ]
+   }
+  },
+  "couvreur": {
+   "fr": {
+    "label": "Couvreur",
+    "presentation": "Fuite de toiture, tuiles, gouttières ou démoussage : un couvreur à {ville} qui monte voir et vous montre les photos.",
+    "services": [
+     "Réparation de fuites de toiture",
+     "Remplacement de tuiles",
+     "Gouttières",
+     "Démoussage et traitement"
+    ]
+   },
+   "en": {
+    "label": "Roofer",
+    "presentation": "Roof leaks, shingles, gutters or a full replacement: a local roofer in {ville} who climbs up, checks and shows you the photos.",
+    "services": [
+     "Roof leak repair",
+     "Shingle replacement",
+     "Gutters",
+     "Roof inspections"
+    ]
+   }
+  },
+  "chauffagiste": {
+   "fr": {
+    "label": "Chauffagiste",
+    "presentation": "Chaudière en panne, entretien annuel ou pompe à chaleur : un chauffagiste à {ville} qui remet le chauffage en route.",
+    "services": [
+     "Dépannage chaudière",
+     "Entretien annuel",
+     "Pompe à chaleur",
+     "Climatisation"
+    ]
+   },
+   "en": {
+    "label": "HVAC",
+    "presentation": "No heat, no AC or time for a tune-up: a local HVAC company in {ville} that gets your system running again.",
+    "services": [
+     "Heating repair",
+     "AC repair",
+     "Seasonal maintenance",
+     "New system installs"
+    ]
+   }
+  },
+  "menuisier": {
+   "fr": {
+    "label": "Menuisier",
+    "presentation": "Portes, fenêtres, placards ou escaliers sur mesure : un menuisier à {ville} qui travaille le bois et le pose lui-même.",
+    "services": [
+     "Fenêtres et portes",
+     "Placards et dressings sur mesure",
+     "Escaliers",
+     "Parquet et terrasses"
+    ]
+   },
+   "en": {
+    "label": "Carpenter",
+    "presentation": "Doors, windows, built-ins or decks: a local carpenter in {ville} who builds it and installs it himself.",
+    "services": [
+     "Doors and windows",
+     "Custom cabinets and built-ins",
+     "Stairs and railings",
+     "Decks"
+    ]
+   }
+  },
+  "peintre": {
+   "fr": {
+    "label": "Peintre en bâtiment",
+    "presentation": "Intérieur, façade ou papier peint : un peintre à {ville} qui protège vos meubles et rend un chantier propre.",
+    "services": [
+     "Peinture intérieure",
+     "Ravalement de façade",
+     "Papier peint",
+     "Petits travaux de plâtrerie"
+    ]
+   },
+   "en": {
+    "label": "Painter",
+    "presentation": "Interior, exterior or cabinets: a local painter in {ville} who protects your home and leaves the job clean.",
+    "services": [
+     "Interior painting",
+     "Exterior painting",
+     "Cabinet painting",
+     "Drywall repair"
+    ]
+   }
+  },
+  "maçon": {
+   "fr": {
+    "label": "Maçon",
+    "presentation": "Extension, murs, dalles ou rénovation : un maçon à {ville} qui vous donne un devis clair et tient les délais.",
+    "services": [
+     "Extensions et agrandissements",
+     "Murs et clôtures",
+     "Dalles et terrasses",
+     "Rénovation"
+    ]
+   },
+   "en": {
+    "label": "Masonry",
+    "presentation": "Walls, patios, steps or repairs: a local mason in {ville} with clear quotes and work that lasts.",
+    "services": [
+     "Retaining walls",
+     "Patios and walkways",
+     "Brick and stone repair",
+     "Concrete work"
+    ]
+   }
+  },
+  "carreleur": {
+   "fr": {
+    "label": "Carreleur",
+    "presentation": "Salle de bain, cuisine ou terrasse : un carreleur à {ville} qui pose droit et laisse des joints nets.",
+    "services": [
+     "Carrelage de sol",
+     "Faïence murale",
+     "Douche à l'italienne",
+     "Terrasses"
+    ]
+   },
+   "en": {
+    "label": "Tile",
+    "presentation": "Bathrooms, kitchens or floors: a local tile installer in {ville} with straight lines and clean grout.",
+    "services": [
+     "Floor tile",
+     "Bathroom and shower tile",
+     "Kitchen backsplashes",
+     "Tile repair"
+    ]
+   }
+  },
+  "paysagiste": {
+   "fr": {
+    "label": "Paysagiste",
+    "presentation": "Création, entretien ou taille : un paysagiste à {ville} qui s'occupe de votre jardin du premier coup de pelle au dernier coup de taille-haie.",
+    "services": [
+     "Création de jardins",
+     "Entretien régulier",
+     "Taille de haies et d'arbres",
+     "Gazon et arrosage"
+    ]
+   },
+   "en": {
+    "label": "Landscaping",
+    "presentation": "Design, maintenance or cleanup: a local landscaper in {ville} who takes care of your yard from the first shovel to the last trim.",
+    "services": [
+     "Landscape design",
+     "Yard maintenance",
+     "Tree and hedge trimming",
+     "Lawn and irrigation"
+    ]
+   }
+  },
+  "déménageur": {
+   "fr": {
+    "label": "Déménageur",
+    "presentation": "Appartement, maison ou bureau : un déménageur à {ville} qui emballe, porte et livre sans casse, avec un devis clair.",
+    "services": [
+     "Déménagement de particuliers",
+     "Déménagement de bureaux",
+     "Emballage et cartons",
+     "Garde-meubles"
+    ]
+   },
+   "en": {
+    "label": "Movers",
+    "presentation": "Apartments, houses or offices: local movers in {ville} who pack, carry and deliver with care, on a clear quote.",
+    "services": [
+     "Residential moves",
+     "Office moves",
+     "Packing services",
+     "Storage"
+    ]
+   }
+  },
+  "nettoyage": {
+   "fr": {
+    "label": "Nettoyage",
+    "presentation": "Bureaux, fin de chantier ou logement : une entreprise de nettoyage à {ville} qui laisse les lieux impeccables, à la fréquence qui vous convient.",
+    "services": [
+     "Nettoyage de bureaux",
+     "Fin de chantier",
+     "Nettoyage de logements",
+     "Vitres"
+    ]
+   },
+   "en": {
+    "label": "Cleaning",
+    "presentation": "Offices, move-outs or homes: a local cleaning company in {ville} that leaves the place spotless, on the schedule that suits you.",
+    "services": [
+     "Office cleaning",
+     "Move-in and move-out cleaning",
+     "House cleaning",
+     "Window cleaning"
+    ]
+   }
+  },
+  "garage auto": {
+   "fr": {
+    "label": "Garage",
+    "presentation": "Entretien, freins, pneus ou diagnostic : un garage indépendant à {ville} qui vous explique la panne et le prix avant de toucher à la voiture.",
+    "services": [
+     "Entretien et vidange",
+     "Freins et pneus",
+     "Diagnostic électronique",
+     "Embrayage et distribution"
+    ]
+   },
+   "en": {
+    "label": "Auto repair",
+    "presentation": "Maintenance, brakes, tires or diagnostics: an independent shop in {ville} that explains the problem and the price before touching your car.",
+    "services": [
+     "Oil changes and maintenance",
+     "Brakes and tires",
+     "Check engine diagnostics",
+     "Transmission and engine repair"
+    ]
+   }
+  },
+  "restaurant": {
+   "fr": {
+    "label": "Restaurant",
+    "presentation": "Une adresse à {ville} que les habitués recommandent : appelez pour réserver votre table, ou passez nous voir.",
+    "services": []
+   },
+   "en": {
+    "label": "Restaurant",
+    "presentation": "A {ville} spot the regulars keep recommending: call to book a table, or just stop by.",
+    "services": []
+   }
+  },
+  "chambre d'hôtes": {
+   "fr": {
+    "label": "Chambre d'hôtes",
+    "presentation": "Des chambres au calme près de {ville}, un accueil que les voyageurs racontent dans leurs avis. Réservez en direct, sans commission.",
+    "services": []
+   },
+   "en": {
+    "label": "Bed and breakfast",
+    "presentation": "Quiet rooms near {ville} and a welcome guests keep writing about. Book direct, no booking fees.",
+    "services": []
+   }
+  },
+  "gîte": {
+   "fr": {
+    "label": "Gîte",
+    "presentation": "Un gîte près de {ville} pour se poser quelques jours. Réservez en direct auprès des propriétaires.",
+    "services": []
+   },
+   "en": {
+    "label": "Vacation rental",
+    "presentation": "A place near {ville} to slow down for a few days. Book direct with the owners.",
+    "services": []
+   }
+  },
+  "traiteur": {
+   "fr": {
+    "label": "Traiteur",
+    "presentation": "Mariages, repas d'entreprise ou fêtes de famille : un traiteur à {ville} qui cuisine sur place et s'adapte à votre événement.",
+    "services": []
+   },
+   "en": {
+    "label": "Caterer",
+    "presentation": "Weddings, office lunches or family parties: a caterer in {ville} who cooks fresh and adapts to your event.",
+    "services": []
+   }
+  }
+ },
+ "etapes": {
+  "artisan": {
+   "fr": [
+    {
+     "titre": "Vous appelez",
+     "texte": "Vous expliquez le problème en deux minutes. On vous dit tout de suite quand on peut passer."
+    },
+    {
+     "titre": "On passe voir",
+     "texte": "Diagnostic sur place et devis clair, avant de commencer quoi que ce soit."
+    },
+    {
+     "titre": "On intervient",
+     "texte": "Travail fait comme prévu sur le devis, chantier laissé propre."
+    }
+   ],
+   "en": [
+    {
+     "titre": "You call",
+     "texte": "Tell us what is going on in two minutes. We tell you right away when we can come."
+    },
+    {
+     "titre": "We take a look",
+     "texte": "On-site check and a clear quote before any work starts."
+    },
+    {
+     "titre": "We get it done",
+     "texte": "Work done as quoted, and we leave the place clean."
+    }
+   ]
+  },
+  "services": {
+   "fr": [
+    {
+     "titre": "Vous appelez",
+     "texte": "Vous nous dites ce dont vous avez besoin et quand."
+    },
+    {
+     "titre": "Devis clair",
+     "texte": "On évalue le travail et vous recevez un prix précis, sans surprise."
+    },
+    {
+     "titre": "Le jour J",
+     "texte": "On arrive à l'heure, on fait le travail, vous n'avez rien à gérer."
+    }
+   ],
+   "en": [
+    {
+     "titre": "You call",
+     "texte": "Tell us what you need and when."
+    },
+    {
+     "titre": "Clear quote",
+     "texte": "We size up the job and give you a precise price, no surprises."
+    },
+    {
+     "titre": "On the day",
+     "texte": "We show up on time and get it done, nothing for you to manage."
+    }
+   ]
+  },
+  "garage": {
+   "fr": [
+    {
+     "titre": "Vous appelez",
+     "texte": "Décrivez le bruit ou le voyant, on vous donne un créneau."
+    },
+    {
+     "titre": "Diagnostic",
+     "texte": "On trouve la cause et on vous explique la réparation et son prix avant de commencer."
+    },
+    {
+     "titre": "Vous repartez",
+     "texte": "Réparation faite comme convenu, on vous montre ce qui a été changé."
+    }
+   ],
+   "en": [
+    {
+     "titre": "You call",
+     "texte": "Describe the noise or the warning light, we give you a slot."
+    },
+    {
+     "titre": "Diagnosis",
+     "texte": "We find the cause and explain the repair and its price before starting."
+    },
+    {
+     "titre": "Back on the road",
+     "texte": "Repair done as agreed, and we show you what was replaced."
+    }
+   ]
+  }
+ }
+}

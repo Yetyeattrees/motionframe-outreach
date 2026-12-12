@@ -1,0 +1,39 @@
+# Chaîne de prospection de nuit : nouveaux prospects, sites, emails, rédaction, contrôles, démos.
+# Tourne chaque jour (le week-end remplit le stock du lundi). Heure en UTC.
+name: Chaîne de nuit
+on:
+  schedule:
+    - cron: "30 1 * * *"
+    - cron: "30 13 * * *"   # 2e chance : GitHub saute parfois des déclenchements
+  workflow_dispatch:
+concurrency:
+  group: nuit
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  chaine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/preparer
+        with:
+          secrets: ${{ secrets.MOTIONFRAME_SECRETS }}
+      - name: Dépôt des démos
+        run: |
+          set -a; . ~/.motionframe/.env; set +a
+          git clone -q "https://x-access-token:${GITHUB_TOKEN}@${DEMOS_REPO#https://}" demos/build
+          git -C demos/build remote set-url origin "$DEMOS_REPO"
+      - name: Chaîne
+        # Dépôt public : le journal ne garde que les bilans, jamais les noms ni les emails des prospects
+        run: |
+          python scripts/pipeline_nuit.py --recherches 100 > nuit.log 2>&1 || true
+          grep -E "^===|Bilan|Approbation|nouveaux prospects|Recherches restantes|plantage|ARRÊT|Jeton" nuit.log || true
+      - name: Garder la mémoire des recherches
+        if: always()
+        run: |
+          cp logs/recherches_faites.txt etat/ 2>/dev/null || exit 0
+          git add etat demos/data
+          git -c user.name=MotionFrame -c user.email=bot@motionframe.invalid commit -qm "Mémoire de la chaîne de nuit [skip ci]" || exit 0
+          git push -q
