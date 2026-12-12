@@ -38,13 +38,39 @@ def archive_secrets():
     return base64.b64encode(tampon.getvalue()).decode()
 
 
+def envoyer_code():
+    """Dépôt public : on publie l'état actuel des fichiers par-dessus la version en ligne, sans l'historique local
+    (qui contient d'anciennes notes de prospects). Le dossier etat/ (mémoire écrite par le cloud) est conservé."""
+    import shutil
+    import tempfile
+    jeton = base64.b64encode(f"x-access-token:{env('GITHUB_TOKEN_OUTREACH')}".encode()).decode()
+    auth = ["-c", f"http.extraHeader=Authorization: Basic {jeton}"]
+    url = f"https://github.com/{DEPOT}.git"
+    with tempfile.TemporaryDirectory() as tmp:
+        dep = Path(tmp) / "depot"
+        subprocess.run(["git", *auth, "clone", "-q", url, str(dep)], check=True)
+        for f in dep.iterdir():  # on vide tout sauf .git et etat/
+            if f.name not in (".git", "etat"):
+                shutil.rmtree(f) if f.is_dir() else f.unlink()
+        fichiers = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
+        for nom in filter(None, fichiers):
+            if nom.startswith("etat/"):
+                continue
+            cible = dep / nom
+            cible.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / nom, cible)
+        subprocess.run(["git", "-C", str(dep), "add", "-A"], check=True)
+        if subprocess.run(["git", "-C", str(dep), "diff", "--cached", "--quiet"]).returncode:
+            subprocess.run(["git", "-C", str(dep), "-c", "user.name=MotionFrame", "-c", "user.email=bot@motionframe.invalid",
+                            "commit", "-qm", "Mise à jour des scripts"], check=True)
+            subprocess.run(["git", "-C", str(dep), *auth, "push", "-q", url, "HEAD:main"], check=True)
+
+
 def main():
     if not env("GITHUB_TOKEN_OUTREACH"):
         raise SystemExit("GITHUB_TOKEN_OUTREACH manque : le ranger avec set_secret.py.")
     api("GET", "")  # le dépôt existe et la clé y a accès
-    jeton = base64.b64encode(f"x-access-token:{env('GITHUB_TOKEN_OUTREACH')}".encode()).decode()
-    subprocess.run(["git", "-C", str(ROOT), "-c", f"http.extraHeader=Authorization: Basic {jeton}", "push", "-q",
-                    f"https://github.com/{DEPOT}.git", "HEAD:main"], check=True)
+    envoyer_code()
     print("Code envoyé sur GitHub.")
 
     cle = api("GET", "/actions/secrets/public-key")
