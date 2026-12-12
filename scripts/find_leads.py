@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 
 from common import digits, env, open_sheet, read_exclusions, read_pipeline, PIPELINE_COLUMNS
-from config import (CHAINES, MAX_SEARCHES_PER_RUN, METIERS, MIN_RATING, MIN_REVIEWS, PAYS,
+from config import (CHAINES, MAX_PLACES_PAR_MOIS, MAX_SEARCHES_PER_RUN, METIERS, MIN_RATING, MIN_REVIEWS, PAYS,
                     US_ETATS_EXCLUS)
 
 URL = "https://places.googleapis.com/v1/places:searchText"
@@ -88,7 +88,19 @@ def main():
 
     DONE_FILE.parent.mkdir(exist_ok=True)
     done = set(DONE_FILE.read_text(encoding="utf-8").splitlines()) if DONE_FILE.exists() else set()
-    todo = [q for q in all_queries() if q[3] not in done][:args.max]
+    # Compteur mensuel (etat/, gardé par le cloud) : jamais plus de MAX_PLACES_PAR_MOIS recherches par mois
+    import json
+    compteur_f = Path(__file__).resolve().parents[1] / "etat" / "compteur_places.json"
+    compteur = json.loads(compteur_f.read_text()) if compteur_f.exists() else {}
+    mois = datetime.date.today().strftime("%Y-%m")
+    reste_mois = MAX_PLACES_PAR_MOIS - compteur.get(mois, 0)
+    if reste_mois <= 0:
+        print(f"Plafond mensuel atteint ({MAX_PLACES_PAR_MOIS} recherches) : aucune recherche Google Places ce mois-ci.")
+        return
+    todo = [q for q in all_queries() if q[3] not in done][:min(args.max, reste_mois)]
+    compteur[mois] = compteur.get(mois, 0) + len(todo)
+    compteur_f.parent.mkdir(exist_ok=True)
+    compteur_f.write_text(json.dumps(compteur))
     if not todo:
         print("Toutes les recherches ont été faites. Ajoute des villes ou des métiers dans scripts/config.py.")
         return

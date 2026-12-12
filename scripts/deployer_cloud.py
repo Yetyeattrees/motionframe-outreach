@@ -54,8 +54,8 @@ def envoyer_code():
                 shutil.rmtree(f) if f.is_dir() else f.unlink()
         fichiers = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
         for nom in filter(None, fichiers):
-            if nom.startswith("etat/"):
-                continue
+            if nom.startswith("etat/") and (dep / nom).exists():
+                continue  # la mémoire écrite par le cloud prime sur celle du Mac
             cible = dep / nom
             cible.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / nom, cible)

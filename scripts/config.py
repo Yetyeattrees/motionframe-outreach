@@ -10,6 +10,8 @@ MIN_REVIEWS = 30
 # Nombre maximum de recherches Google Places par lancement.
 # Le gratuit couvre environ 1 000 recherches par mois avec nos champs : 30 par jour reste dedans.
 MAX_SEARCHES_PER_RUN = 30
+# Zéro dépense (décision d'Elias, 12 décembre 2026) : plafond mensuel de recherches Google Places
+MAX_PLACES_PAR_MOIS = 900
 
 # Métiers : nom interne (en français, pour les stats) -> requête par langue
 METIERS = {
